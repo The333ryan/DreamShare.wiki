@@ -2,9 +2,9 @@ Welcome to the DreamShare wiki!
 
 # What is DreamShare?
 
-** Description: ** DreamShare is an app that aims to help people remember their dreams, get feedback on them to gain insights into themselves through the use of AI interpretation of the dreams. It also allows users to share their dreams with other users, and comment on others dreams!
+**Description:** DreamShare is an app that aims to help people remember their dreams, get feedback on them to gain insights into themselves through the use of AI interpretation of the dreams. It also allows users to share their dreams with other users, and comment on others dreams!
 
-** Purpose: **
+**Purpose:**
 Often times people forget their dreams, which we believe to be powerful insights into a persons mental well being. Through our app, people will be able to learn more about themselves and how they are feeling, and also share funny or wild dreams with others to try and find others with similar experiences.
 
 ## Main Features
@@ -28,7 +28,7 @@ Often times people forget their dreams, which we believe to be powerful insights
 
 ## Architecture
 
-** Purpose: **  This section provides an overview of DreamShare’s system architecture, detailing the structure and components of both the frontend and backend. It illustrates how different services interact to deliver a seamless user experience.
+**Purpose:**  This section provides an overview of DreamShare’s system architecture, detailing the structure and components of both the frontend and backend. It illustrates how different services interact to deliver a seamless user experience.
 - Frontend Architecture
     Built using Flutter and FlutterFlow for cross-platform mobile development (iOS & Android).
     UI components are structured around pages (Onboarding, Dream Journal,     Dream Feed, Notifications, Profile).
@@ -52,8 +52,11 @@ Often times people forget their dreams, which we believe to be powerful insights
      - AI API: External service analyzes dream text and returns pattern recognition or interpretations.
 
 ## UX Flow 
-** Purpose: ** This section describes the user experience flow within DreamShare, outlining the navigation structure, user interactions, and how users transition between screens.
-** App Screen Flow ** 
+
+**Purpose:** 
+This section describes the user experience flow within DreamShare, outlining the navigation structure, user interactions, and how users transition between screens.
+
+**App Screen Flow** 
 
 - Onboarding
     New users set up their profile, enter wakeup/bedtime preferences, and timezone (auto-detected via userTimezone action).
@@ -79,12 +82,12 @@ Often times people forget their dreams, which we believe to be powerful insights
 
 ## Database Schema
 
-** Purpose: **
+**Purpose:**
 This section outlines the structure of DreamShare’s Firestore database, including collections, documents, fields, and data types. It also provides a visual schema and JSON schema examples to aid developers in understanding and expanding the database.
 
-** Collections and Documents **
+**Collections and Documents**
 
-** Each document represents a registered user **
+**Each document represents a registered user**
 
 - Fields:
 
@@ -98,7 +101,7 @@ This section outlines the structure of DreamShare’s Firestore database, includ
     created_at (Timestamp)
     fcm_token (String)
 
-** Each document represents a dream entry. **
+**Each document represents a dream entry.**
 
 -Fields:
 
@@ -110,7 +113,7 @@ This section outlines the structure of DreamShare’s Firestore database, includ
     timestamp (Timestamp)
     shared (Boolean)
 
-** Each document represents a comment on a dream. **
+**Each document represents a comment on a dream.**
 -Fields:
 
     comment_id (String)
@@ -119,7 +122,7 @@ This section outlines the structure of DreamShare’s Firestore database, includ
     comment_text (String)
     timestamp (Timestamp)
 
-** JSON Schema Example (dreams document) **
+**JSON Schema Example (dreams document)**
 
 {
   "dream_id": "abc123",
@@ -138,12 +141,13 @@ This section outlines the structure of DreamShare’s Firestore database, includ
 
 ## Metrics
 
-** Purpose: ** This section describes how DreamShare collects, tracks, and analyzes user engagement and experience using the HEART framework. Metrics help evaluate how users interact with the app and inform decisions for improvements.
+**Purpose:** 
+This section describes how DreamShare collects, tracks, and analyzes user engagement and experience using the HEART framework. Metrics help evaluate how users interact with the app and inform decisions for improvements.
  
-** Metrics Description - HEART Framework **
+**Metrics Description - HEART Framework**
 
 
-** Metrics Collection **
+**Metrics Collection**
 
     Firebase Analytics is used for event tracking.
     Example events tracked:
@@ -159,10 +163,10 @@ This section outlines the structure of DreamShare’s Firestore database, includ
 
 ## API Documentation
 
-** Purpose: ** 
+**Purpose:** 
 This section documents the external AI API used for dream interpretation and the Firebase Cloud Functions that power backend operations. It includes endpoints, request/response formats, and authentication details.
 
-** API Endpoints **
+**API Endpoints**
 
 - AI Dream Interpretation API
 
@@ -179,7 +183,7 @@ This section documents the external AI API used for dream interpretation and the
   "patterns": ["recurring themes of escape"]
 }
 
-** Firebase Cloud Functions ** 
+**Firebase Cloud Functions** 
 
 -sendPushNotificationsTrigger
 
@@ -205,23 +209,23 @@ This section documents the external AI API used for dream interpretation and the
    Purpose: Calculates the correct notification times in the user's timezone.
    Request/Response: Internal trigger, adjusts scheduling data.
 
-** Authentication **
+**Authentication**
 
    Firebase Authentication handles user login and registration.
    AI API uses an API key for secure communication.
 
 ## Backend Services 
 
-** Purpose:** This section details the configuration and usage of the backend services integrated into DreamShare. It covers authentication, cloud functions, database security, analytics, A/B testing, remote configuration, and messaging.
+**Purpose:** This section details the configuration and usage of the backend services integrated into DreamShare. It covers authentication, cloud functions, database security, analytics, A/B testing, remote configuration, and messaging.
 
-** Authentication **
+**Authentication**
     Service: Firebase Authentication
     Methods Supported: Email/Password, Google Sign-In
     Usage: Handles user login, registration, and session management.
 Integrated with Firestore for storing additional user data (bedtime, wakeup time, timezone, etc.).
 
 
-** Cloud Functions **
+**Cloud Functions**
 
     sendPushNotificationsTrigger: Sends bedtime and wakeup notifications 15 minutes prior to the user’s schedule.
 Triggered by a Firestore schedule.
@@ -229,7 +233,7 @@ Triggered by a Firestore schedule.
     scheduleNotifications: Triggered when a user updates their bedtime or wakeup time in Firestore. Calculates notification times based on the user’s timezone.
 
 
-** Database Security **
+**Database Security**
     Service: Firestore Security Rules
     Usage: Restricts access to user-specific data. 
     Example rule:match /users/{userId} {
@@ -237,21 +241,21 @@ Triggered by a Firestore schedule.
 }
 Ensures that users can only access or modify their own dreams, comments, and profile data.
 
-** Metrics / Analytics **
+**Metrics / Analytics**
     Service: Firebase Analytics
     Usage: Tracks key HEART framework metrics such as dream logging, sharing, and notification engagement. Provides data visualizations and reports for improving user experience.
 
-** A/B Testing **
+**A/B Testing**
     - Service: Firebase Remote Config + A/B Testing
     - Usage: Conducts experiments (e.g., varying notification styles, timing, or UI elements).
          Metrics collected through Firebase Analytics to evaluate experiment performance.
     - Example: Testing different AI interpretation display formats to measure engagement.
-** Remote Configuration **
+**Remote Configuration**
     - Service: Firebase Remote Config
     - Usage: Dynamically updates UI elements and feature toggles without requiring an app update.
        Example: Enables or disables new features (e.g., advanced AI interpretations) based on user group or A/B test.
 
-** Other Services ** 
+**Other Services** 
    - AI Interpretation API:
        External API processes dream text and returns interpretations.
        Secured with an API key.
