@@ -7,37 +7,45 @@ This section documents the external AI API used for dream interpretation and the
 
     **Purpose:** Sends user dream text to the AI for interpretation and pattern recognition.
     Request Format: 
-    {
+```json
+{
   "user_id": "uid001",
   "dream_text": "I was flying over a city..."
 }
+```
    Response Format: 
-   {
+```json
+{
   "summary": "You may be seeking freedom.",
   "symbols": ["flying", "city"],
   "patterns": ["recurring themes of escape"]
 }
-
+```
 **Firebase Cloud Functions** 
 
 -sendPushNotificationsTrigger
 
-   **Trigger:** Firestore schedule (15 min before bedtime/wakeup)
-   **Purpose:** Sends push notifications reminding users to log dreams or prepare for sleep.
+   **Trigger:** Firestore schedule (15 min before bedtime/wakeup)  
+   **Purpose:** Sends push notifications reminding users to log dreams or prepare for sleep.  
    **Request/Response:** Internal trigger, no external request/response needed.
 
 -addFcmToken
 
    Trigger: HTTPS Callable Function
    Purpose: Adds or updates the FCM token for a user.
-   Request Format: {
+   Request Format: 
+```json
+{
   "user_id": "uid001",
   "fcm_token": "fcm_example_token"
 }
-   Response Format:{
+```
+   Response Format:
+```json
+{
   "status": "success"
 }
-
+```
 - scheduleNotifications
 
    Trigger: Firestore write (when user updates bedtime/wakeup)
