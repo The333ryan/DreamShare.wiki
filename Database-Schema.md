@@ -5,7 +5,7 @@ This section outlines the structure of DreamShare’s Firestore database, includ
 
 **Each document represents a registered user**
 
-- Fields:
+-Fields:
 
     uid (String): User ID
     email (String)
