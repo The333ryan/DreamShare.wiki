@@ -1,5 +1,3 @@
-## Architecture
-
 **Purpose:**  This section provides an overview of DreamShare’s system architecture, detailing the structure and components of both the frontend and backend. It illustrates how different services interact to deliver a seamless user experience.
 - Frontend Architecture
     Built using Flutter and FlutterFlow for cross-platform mobile development (iOS & Android).
