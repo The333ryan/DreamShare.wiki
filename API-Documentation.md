@@ -5,7 +5,7 @@ This section documents the external AI API used for dream interpretation and the
 
 - AI Dream Interpretation API
 
-    Purpose: Sends user dream text to the AI for interpretation and pattern recognition.
+    **Purpose:** Sends user dream text to the AI for interpretation and pattern recognition.
     Request Format: 
     {
   "user_id": "uid001",
@@ -22,9 +22,9 @@ This section documents the external AI API used for dream interpretation and the
 
 -sendPushNotificationsTrigger
 
-   Trigger: Firestore schedule (15 min before bedtime/wakeup)
-   Purpose: Sends push notifications reminding users to log dreams or prepare for sleep.
-   Request/Response: Internal trigger, no external request/response needed.
+   **Trigger:** Firestore schedule (15 min before bedtime/wakeup)
+   **Purpose:** Sends push notifications reminding users to log dreams or prepare for sleep.
+   **Request/Response:** Internal trigger, no external request/response needed.
 
 -addFcmToken
 
