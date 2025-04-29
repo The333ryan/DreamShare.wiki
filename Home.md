@@ -36,8 +36,4 @@ Often times people forget their dreams, which we believe to be powerful insights
     - Usage: Dynamically updates UI elements and feature toggles without requiring an app update.
        Example: Enables or disables new features (e.g., advanced AI interpretations) based on user group or A/B test.
 
-**Other Services** 
-   - AI Interpretation API:
-       External API processes dream text and returns interpretations.
-       Secured with an API key.
 
