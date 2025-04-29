@@ -1,3 +1,4 @@
+![Logo Image](https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/dream-share-7s29jd/assets/5uibiwk14pk6/DreamShareLogoV1.png)  
 Welcome to the DreamShare wiki!
 
 # What is DreamShare?
